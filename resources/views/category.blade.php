@@ -12,6 +12,16 @@ $category_image = get_field('category_image', $term);
 
 $g_octa = \App\option_field('g_octa');
 
+$is_en = function_exists('pll_current_language') && pll_current_language() === 'en';
+
+// Kategoria główna "Aktualności / Blog" (i jej tłumaczenie w Polylang)
+$main_cat = get_terms(['taxonomy' => 'category', 'slug' => 'aktualnosci-blog', 'hide_empty' => false, 'lang' => '']);
+$main_cat_id = (!is_wp_error($main_cat) && !empty($main_cat)) ? $main_cat[0]->term_id : 0;
+if ($main_cat_id && function_exists('pll_get_term')) {
+	$main_cat_id = pll_get_term($main_cat_id) ?: $main_cat_id;
+}
+$main_cat_link = $main_cat_id ? get_category_link($main_cat_id) : '/category/aktualnosci-blog';
+
 
 // Wygenerowanie unikalnego ID dla SVG
 $unique_id = 'clip_'.uniqid();
@@ -29,7 +39,7 @@ $unique_id = 'clip_'.uniqid();
 		<div class="__content w-full md:w-2/3">
 	
 			<h2 class="text-white">
-				{!! $category_header ?: 'Centrum wiedzy' !!}
+				{!! $category_header ?: ($is_en ? 'Knowledge Center' : 'Centrum wiedzy') !!}
 			</h2>
 		</div>
 	</div>
@@ -43,10 +53,10 @@ $unique_id = 'clip_'.uniqid();
             <div class="swiper-wrapper lg:w-fit gap-4">
                 <!-- Slides -->
                 <div class="swiper-slide !w-auto">
-                    <a href="/category/aktualnosci-blog" class="__tab block bg-white px-6 justify-center flex radius py-3  {{ is_category('aktualnosci-blog') ? 'active' : '' }}">Wszystkie</a>
+                    <a href="{{ $main_cat_link }}" class="__tab block bg-white px-6 justify-center flex radius py-3  {{ $main_cat_id && is_category($main_cat_id) ? 'active' : '' }}">{{ $is_en ? 'All' : 'Wszystkie' }}</a>
                 </div>
                 @foreach($categories as $category)
-                    @if($category->name !== 'Aktualności / Blog')
+                    @if($category->term_id !== $main_cat_id && $category->name !== 'Aktualności / Blog')
                     <div class="swiper-slide !w-auto">
                         <a href="{{ get_category_link($category->term_id) }}" class="__tab block bg-white radius px-6 justify-center flex py-3  {{ $term && $term->term_id === $category->term_id ? 'active' : 'bg-primary' }}">{{ $category->name }}</a>
                     </div>
