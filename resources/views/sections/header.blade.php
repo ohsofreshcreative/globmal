@@ -48,7 +48,7 @@ $openMenuLabel = $isEn ? 'Open main menu' : 'Otwórz menu główne';
 	</div>
 
 	<!-- Mobile Header Bar -->
-	<div class="flex items-center justify-between p-4 mobile-menu fixed-top xl:hidden text-white">
+	<div class="flex items-center justify-between h-full px-6 xl:hidden text-white">
 		<a class="brand shrink-0" href="{{ home_url('/') }}">
 			@if (is_array($logo) && !empty($logo['url']))
 			<img src="{{ $logo['url'] }}" alt="{{ $logo['alt'] ?? ($siteName ?? 'Logo') }}" class="w-auto h-12">
