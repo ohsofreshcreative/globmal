@@ -61,7 +61,7 @@ $openMenuLabel = $isEn ? 'Open main menu' : 'Otwórz menu główne';
 		<button
 			@click.stop="mobileOpen = !mobileOpen"
 			class="p-2 primary bg-transparent rounded-md"
-			aria-expanded="mobileOpen"
+			:aria-expanded="mobileOpen"
 			aria-controls="mobile-menu-panel">
 			<span class="sr-only">{{ $openMenuLabel }}</span>
 			<svg x-show="!mobileOpen" class="block w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -73,7 +73,9 @@ $openMenuLabel = $isEn ? 'Open main menu' : 'Otwórz menu główne';
 		</button>
 	</div>
 
-	<!-- Mobile Menu Panel -->
+	<!-- Mobile Menu Panel — teleport do <body>, bo backdrop-filter/transform na .masthead
+	     zamyka position:fixed w obrębie headera (panel nie zajmował całego ekranu). -->
+	<template x-teleport="body">
 	<div
 		id="mobile-menu-panel"
 		x-show="mobileOpen"
@@ -130,4 +132,5 @@ $openMenuLabel = $isEn ? 'Open main menu' : 'Otwórz menu główne';
 		</div>
 
 	</div>
+	</template>
 </header>
