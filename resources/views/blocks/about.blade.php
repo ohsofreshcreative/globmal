@@ -15,13 +15,13 @@
 		<div class="__wrapper  relative">
 			<div class="__col grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-20">
 				@if (!empty($g_about['image']))
-				<div data-gsap-element="img" class="__img  order1 aspect-[542/633] h-full">
+				<div data-gsap-element="img" class="__img  order1 aspect-542/633 h-full">
 					<img class="radius h-full  w-full object-cover block" src="{{ $g_about['image']['url'] }}" alt="{{ $g_about['image']['alt'] ?? '' }}">
 				</div>
 				@endif
 				<div class="__about order2">
 					@if (!empty($g_about['title']))
-					<div data-gsap-element="txt" class="title">
+					<div data-gsap-element="txt" class="title">	
 						{!! $g_about['title'] !!}
 					</div>
 					@endif

@@ -1547,27 +1547,33 @@ footer {
 		/* Ustaw odpowiednią wartość */
 	}
 
-	.widget-title::after {
-		content: url('/wp-content/uploads/2025/12/btn-arrow.svg');
-		position: absolute;
-		/*top: 50%;*/
-		right: 10px;
-		/* transform: translateY(-50%);*/
+	/* .footer prefiks — nadpisuje line-height: 2.5rem z sekcji !FOOTER */
+	.footer .footer_widget .menu {
+		line-height: 1.75rem;
+	}
+
+	/* Strzałka rozwijania — rysowana CSS-em (chevron w dół, po otwarciu w górę) */
+	.footer_widget .widget-title {
+		align-items: center;
+		cursor: pointer;
+	}
+
+	.footer_widget .widget-title::after {
+		content: '';
+		display: block;
+		flex-shrink: 0;
+		width: 10px;
+		height: 10px;
+		margin-left: auto;
+		margin-right: 6px;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: translateY(-3px) rotate(45deg);
 		transition: transform 0.3s;
-		display: block !important;
-		width: 12px;
 	}
 
 	.footer_widget.open .widget-title::after {
-		content: url('/wp-content/uploads/2025/12/btn-arrow.svg');
-		position: absolute;
-		/*top: 50%;*/
-		right: 10px;
-		transform: scaleY(-1);
-		transition: transform 0.3s;
-		display: block !important;
-		width: 12px;
-		margin-top: -6px;
+		transform: translateY(3px) rotate(-135deg);
 	}
 
 	.__widget {

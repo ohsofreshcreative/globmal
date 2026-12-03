@@ -83,7 +83,7 @@ $is_admin = is_admin();
 
 					<div>
 						@if(!empty($item['image']))
-						<div class="relative w-full aspect-[4/3] radius overflow-hidden mb-6">
+						<div class="relative w-full aspect-4/3 radius overflow-hidden mb-6">
 							<div class="absolute inset-0 z-10 pointer-events-none" style="background: linear-gradient(178deg, rgba(0, 0, 0, 0.00) 18.82%, var(--colors-bg-black, rgba(0, 20, 33, 0.80)) 138.28%)"></div>
 							<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="{{ $item['image']['url'] }}" alt="{{ $item['image']['alt'] ?? '' }}" />
 						</div>

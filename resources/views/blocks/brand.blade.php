@@ -16,7 +16,7 @@
 		<div class="__col grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-20">
 			<div class="flex flex-col gap-6 order1 w-full relative z-10">
 				@if (!empty($g_brand['image']))
-				<div data-gsap-element="img" class="__logo-card radius p-8 md:p-12 flex items-center justify-center w-full aspect-[2/1]">
+				<div data-gsap-element="img" class="__logo-card radius p-8 md:p-12 flex items-center justify-center w-full aspect-2/1">
 					<img class="max-h-full max-w-full object-contain " src="{{ $g_brand['image']['url'] }}" alt="{{ $g_brand['image']['alt'] ?? '' }}">
 				</div>
 				@endif
